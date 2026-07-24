@@ -1,5 +1,5 @@
 import 'package:demoproject/auth/login.dart';
-import 'package:demoproject/auth/registration.dart';
+import 'package:demoproject/auth/signup.dart';
 import 'package:flutter/material.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -8,32 +8,106 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 121, 116, 98),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      body: Stack(
         children: [
-          Text("Employee Tracker",style: TextStyle(fontSize: 40,color: const Color.fromARGB(255, 70, 6, 18)),),
-          SizedBox(height: 50,),
-          Center(
+          // Background Image
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/welcome.png"),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+
+         
+          Container(
+            color: Colors.black.withOpacity(0.4),
+          ),
+
+          // Content
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const SizedBox(height: 60),
+
+                // Title
+                const Text(
+                  "Breathe Safe,\nTravel Smart",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                // Subtitle
+                const Text(
+                  "Air Pollution Monitoring\n& Route Guidance",
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 16,
+                  ),
+                ),
+
+                const SizedBox(height: 40),
+
+                // Buttons
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ElevatedButton(onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => RegistrationScreen(),));
-                    },
-                    child: Text("Register")),
-                    SizedBox(width: 30,),
-                    ElevatedButton(onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => LoginScreen(),));
-                    }, child: Text("Log In"))
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: () {
+                          // Navigate to Login Screen
+                           Navigator.push(context, MaterialPageRoute(builder: (_) => LoginScreen()));
+                        },
+                        child: const Text(
+                          "Login",
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(width: 16),
+
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.orange,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: () {
+                          // Navigate to Signup Screen
+                       Navigator.push(context, MaterialPageRoute(builder: (_) => RegistrationScreen()));
+                        },
+                        child: const Text(
+                          "Sign Up",
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
+
+                const SizedBox(height: 50),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
